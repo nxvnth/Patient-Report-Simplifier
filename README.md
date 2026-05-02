@@ -1,5 +1,7 @@
 # 🩺 ClearHealth Report — Patient Report Simplifier
 
+link:[patient-report-simplifier.vercel.app](https://patient-report-simplifier.vercel.app/)
+
 A secure, privacy-first web application that translates complex medical blood test reports into plain, easy-to-understand language. Built with Next.js and powered by GPT-4o via OpenRouter.
 
 ---
