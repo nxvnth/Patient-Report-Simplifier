@@ -3,19 +3,25 @@ import OpenAI from 'openai';
 // @ts-expect-error - using lib directly to bypass index.js ENOENT issue
 import pdfParse from 'pdf-parse/lib/pdf-parse.js';
 
-const openai = new OpenAI({
-  baseURL: 'https://openrouter.ai/api/v1',
-  apiKey: process.env.OPENROUTER_API_KEY,
-  defaultHeaders: {
-    'HTTP-Referer': 'http://localhost:3000', 
-    'X-Title': 'Patient Report Simplifier', 
-  }
-});
 
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
+    const apiKey = formData.get('apiKey') as string | null;
+
+    if (!apiKey || !apiKey.trim()) {
+      return NextResponse.json({ error: 'An OpenRouter API key is required.' }, { status: 400 });
+    }
+
+    const openai = new OpenAI({
+      baseURL: 'https://openrouter.ai/api/v1',
+      apiKey: apiKey.trim(),
+      defaultHeaders: {
+        'HTTP-Referer': 'http://localhost:3000',
+        'X-Title': 'Patient Report Simplifier',
+      },
+    });
 
     if (!file) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });

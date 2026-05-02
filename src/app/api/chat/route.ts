@@ -1,22 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  baseURL: 'https://openrouter.ai/api/v1',
-  apiKey: process.env.OPENROUTER_API_KEY,
-  defaultHeaders: {
-    'HTTP-Referer': 'http://localhost:3000', 
-    'X-Title': 'Patient Report Simplifier', 
-  }
-});
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, reportContext } = await req.json();
+    const { messages, reportContext, apiKey } = await req.json();
+
+    if (!apiKey || !apiKey.trim()) {
+      return NextResponse.json({ error: 'An OpenRouter API key is required.' }, { status: 400 });
+    }
 
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json({ error: 'Invalid messages format' }, { status: 400 });
     }
+
+    const openai = new OpenAI({
+      baseURL: 'https://openrouter.ai/api/v1',
+      apiKey: apiKey.trim(),
+      defaultHeaders: {
+        'HTTP-Referer': 'http://localhost:3000',
+        'X-Title': 'Patient Report Simplifier',
+      },
+    });
 
     const systemInstruction = `You are a Health Literacy Specialist helping a patient understand their simplified lab report.
     You have access to the patient's parsed report data as context.

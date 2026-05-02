@@ -11,9 +11,10 @@ interface Message {
 
 interface FollowUpChatProps {
   reportContext: any;
+  apiKey: string;
 }
 
-export default function FollowUpChat({ reportContext }: FollowUpChatProps) {
+export default function FollowUpChat({ reportContext, apiKey }: FollowUpChatProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
@@ -48,6 +49,7 @@ export default function FollowUpChat({ reportContext }: FollowUpChatProps) {
         body: JSON.stringify({
           messages: [...messages, { role: 'user', content: userMsg }],
           reportContext,
+          apiKey,
         }),
       });
 

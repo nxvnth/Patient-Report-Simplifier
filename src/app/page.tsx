@@ -8,6 +8,7 @@ export default function Home() {
   const [reportData, setReportData] = useState<any | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [apiKey, setApiKey] = useState<string>('');
 
   const handleFileUpload = async (file: File) => {
     setIsProcessing(true);
@@ -15,6 +16,7 @@ export default function Home() {
     try {
       const formData = new FormData();
       formData.append('file', file);
+      formData.append('apiKey', apiKey);
 
       const response = await fetch('/api/analyze', {
         method: 'POST',
@@ -51,7 +53,7 @@ export default function Home() {
           <h1 className="text-xl font-semibold text-slate-800">ClearHealth Report</h1>
         </div>
         {reportData && (
-          <button 
+          <button
             onClick={handleReset}
             className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
           >
@@ -63,13 +65,15 @@ export default function Home() {
       {/* Main Content Area */}
       <div className="flex-1 w-full max-w-5xl mx-auto p-4 md:p-8 flex flex-col items-center justify-center">
         {!reportData ? (
-          <FileUpload 
-            onUpload={handleFileUpload} 
-            isProcessing={isProcessing} 
-            error={error} 
+          <FileUpload
+            onUpload={handleFileUpload}
+            isProcessing={isProcessing}
+            error={error}
+            apiKey={apiKey}
+            onApiKeyChange={setApiKey}
           />
         ) : (
-          <Dashboard data={reportData} />
+          <Dashboard data={reportData} apiKey={apiKey} />
         )}
       </div>
     </main>

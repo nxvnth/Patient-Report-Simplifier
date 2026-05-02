@@ -13,9 +13,10 @@ import FollowUpChat from './FollowUpChat';
 
 interface DashboardProps {
   data: any;
+  apiKey: string;
 }
 
-export default function Dashboard({ data }: DashboardProps) {
+export default function Dashboard({ data, apiKey }: DashboardProps) {
   const [isExporting, setIsExporting] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -103,7 +104,7 @@ export default function Dashboard({ data }: DashboardProps) {
       </div>
 
       {/* Inline Chat Section */}
-      <FollowUpChat reportContext={data} />
+      <FollowUpChat reportContext={data} apiKey={apiKey} />
     </div>
   );
 }
